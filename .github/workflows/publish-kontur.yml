@@ -1,0 +1,22 @@
+name: Контур 1.1.1
+on:
+  push:
+    branches: [main]
+    paths: ['Kontur.apk']
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 's3lf1sh47/kontur-releases'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Проверить и выпустить подписанный APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/contents/Kontur.apk?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > Kontur.apk
+          echo '39ca222f145eaa88e26023fa52ecdbb72aa1215e59db2e33e07b8da44eeeecb7  Kontur.apk' | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/contents/release-notes.md?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > notes.md
+          gh release create v1.1.1 Kontur.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'Контур 1.1.1' --notes-file notes.md --latest
