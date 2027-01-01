@@ -1,4 +1,4 @@
-name: Контур 1.1.1
+name: Контур 1.2
 on:
   push:
     branches: [main]
@@ -17,6 +17,6 @@ jobs:
         run: |
           set -euo pipefail
           gh api "repos/$GITHUB_REPOSITORY/contents/Kontur.apk?ref=$GITHUB_SHA" --jq .content | base64 --decode > Kontur.apk
-          echo '39ca222f145eaa88e26023fa52ecdbb72aa1215e59db2e33e07b8da44eeeecb7  Kontur.apk' | sha256sum -c
+          echo '06631a0786422ea36efe09d5aa6e4c48822bf194e67ab642bdc49411c3bb9876  Kontur.apk' | sha256sum -c
           gh api "repos/$GITHUB_REPOSITORY/contents/release-notes.md?ref=$GITHUB_SHA" --jq .content | base64 --decode > notes.md
-          gh release create v1.1.1 Kontur.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'Контур 1.1.1' --notes-file notes.md --latest
+          gh release create v1.2 Kontur.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'Контур 1.2' --notes-file notes.md --latest
